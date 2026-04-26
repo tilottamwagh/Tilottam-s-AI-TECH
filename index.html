@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tilotam's AI Solution | Transforming Businesses with Intelligent AI Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* CSS Variables & Reset */
+:root {
+    --bg-color: #0a0a1a;
+    --primary: #7c6fff;
+    --accent: #00e5ff;
+    --text-primary: #e0e0ff;
+    --text-muted: #9090c0;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --border-color: rgba(124, 111, 255, 0.15);
+    --card-radius: 16px;
+    --btn-radius: 8px;
+    --font-family: 'Inter', sans-serif;
+    --nav-height: 80px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Utilities */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.text-gradient {
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 50px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.glass-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--card-radius);
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(124, 111, 255, 0.1);
+    border-color: rgba(124, 111, 255, 0.4);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    border-radius: var(--btn-radius);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(124, 111, 255, 0.3);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 6px 20px rgba(0, 229, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--primary);
+    color: var(--accent);
+}
+
+.btn-secondary:hover {
+    background: rgba(124, 111, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.section-padding {
+    padding: 6rem 0;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 4rem auto;
+    font-size: 1.1rem;
+}
+
+/* Page Switching */
+.page {
+    display: none;
+    animation: fadeIn 0.5s ease;
+    min-height: calc(100vh - var(--nav-height) - 300px);
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Navigation */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--nav-height);
+    background: rgba(10, 10, 26, 0.8);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--text-muted);
+    position: relative;
+    padding: 0.5rem 0;
+    cursor: pointer;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--accent);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+    padding: 12rem 0 8rem 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(124,111,255,0.2) 0%, rgba(0,229,255,0) 70%);
+    z-index: -1;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero p {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 2.5rem auto;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+/* Grid Layouts */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+
+/* Stats Bar */
+.stats-bar {
+    background: rgba(124, 111, 255, 0.05);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 3rem 0;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-num {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: var(--accent);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Cards specific */
+.service-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    background: rgba(124, 111, 255, 0.1);
+    width: 70px;
+    height: 70px;
+    line-height: 70px;
+    text-align: center;
+    border-radius: 16px;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.card-text {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Process Section */
+.process-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.step-card {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.step-num {
+    font-size: 3rem;
+    font-weight: 800;
+    color: rgba(124, 111, 255, 0.3);
+    min-width: 60px;
+}
+
+/* Testimonials */
+.stars {
+    color: #ffd700;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.testimonial-quote {
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.author-info h4 { margin: 0; font-size: 1rem; }
+.author-info p { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
+
+/* Tech Stack */
+.tech-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.tech-pill {
+    padding: 8px 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.tech-pill:hover {
+    border-color: var(--accent);
+    color: var(--text-primary);
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+}
+
+/* Team */
+.team-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    margin: 0 auto 1.5rem auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.team-card {
+    text-align: center;
+}
+
+.team-role {
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* Pricing */
+.pricing-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing-card.featured {
+    border-color: var(--primary);
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(124, 111, 255, 0.15);
+}
+
+.pricing-card.featured:hover {
+    transform: scale(1.05) translateY(-6px);
+}
+
+.popular-badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    color: #fff;
+    padding: 4px 16px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.price {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 1.5rem 0;
+    color: var(--text-primary);
+}
+
+.price span {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+.pricing-features {
+    flex-grow: 1;
+    margin-bottom: 2rem;
+}
+
+.pricing-features li {
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pricing-features li::before {
+    content: '✓';
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* Contact Form */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.form-control {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    padding: 12px 16px;
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-info-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.contact-icon {
+    font-size: 1.5rem;
+    color: var(--accent);
+}
+
+/* Footer */
+footer {
+    background: rgba(0, 0, 0, 0.3);
+    border-top: 1px solid var(--border-color);
+    padding: 4rem 0 2rem 0;
+    margin-top: 4rem;
+}
+
+.footer-col h4 {
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+    color: var(--accent);
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Chat Widget */
+.chat-widget {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+}
+
+.chat-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0, 229, 255, 0.4);
+    border: none;
+    transition: transform 0.3s;
+}
+
+.chat-btn:hover {
+    transform: scale(1.1);
+}
+
+.chat-panel {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 340px;
+    height: 500px;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    transform-origin: bottom right;
+    animation: scaleIn 0.3s ease;
+}
+
+.chat-panel.open {
+    display: flex;
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.chat-header {
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    padding: 15px 20px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.close-chat {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.chat-messages {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.message {
+    max-width: 85%;
+    padding: 10px 15px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.msg-ai {
+    background: rgba(255, 255, 255, 0.05);
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+    color: var(--text-primary);
+}
+
+.msg-user {
+    background: rgba(124, 111, 255, 0.2);
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+    color: var(--text-primary);
+}
+
+.chat-input-area {
+    padding: 15px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.chat-input {
+    flex-grow: 1;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 8px 15px;
+    color: white;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.chat-input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.chat-submit {
+    background: var(--accent);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.chat-voice-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border-color);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.chat-voice-btn.recording {
+    background: #ff4757;
+    color: white;
+    animation: pulse 1.5s infinite;
+    border-color: #ff4757;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.7); }
+    70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255, 71, 87, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); }
+}
+
+.typing-indicator {
+    display: none;
+    align-self: flex-start;
+    background: transparent;
+    padding: 5px 10px;
+}
+
+.typing-indicator span {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin: 0 2px;
+    animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(1) { animation-delay: 0s; }
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Welcome Toast */
+.welcome-toast {
+    position: fixed;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: rgba(10, 10, 26, 0.9);
+    border: 1px solid var(--accent);
+    border-radius: 50px;
+    padding: 12px 30px;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 1.1rem;
+    box-shadow: 0 10px 30px rgba(0, 229, 255, 0.3);
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+.welcome-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.welcome-toast span {
+    color: var(--accent);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .grid-4, .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 3rem; }
+    .pricing-card.featured { transform: scale(1); }
+    .pricing-card.featured:hover { transform: translateY(-6px); }
+}
+
+@media (max-width: 768px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: var(--nav-height);
+        left: 0;
+        width: 100%;
+        background: rgba(10, 10, 26, 0.95);
+        flex-direction: column;
+        padding: 2rem;
+        border-bottom: 1px solid var(--border-color);
+        gap: 1.5rem;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .mobile-menu-btn {
+        display: block;
+    }
+    
+    .hero h1 { font-size: 2.5rem; }
+    .hero { padding: 8rem 0 4rem 0; }
+    
+    .process-steps { padding-left: 1rem; }
+    .step-card { flex-direction: column; text-align: center; gap: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Welcome Toast -->
+<div id="welcomeToast" class="welcome-toast">
+    🎉 Welcome to <span>Tilotam's AI Solution</span> Dashboard!
+</div>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="container nav-container">
+        <div class="logo" onclick="navigate('home')">Tilotam's <span>[AI]</span> Solution</div>
+        <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a class="nav-link active" onclick="navigate('home')">Home</a></li>
+            <li><a class="nav-link" onclick="navigate('services')">Services</a></li>
+            <li><a class="nav-link" onclick="navigate('about')">About</a></li>
+            <li><a class="nav-link" onclick="navigate('team')">Team</a></li>
+            <li><a class="nav-link" onclick="navigate('pricing')">Pricing</a></li>
+            <li><a class="nav-link" onclick="navigate('contact')">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HOME PAGE -->
+<main id="home" class="page active">
+    <section class="hero container">
+        <div class="badge">Next-Gen AI Agency</div>
+        <h1 class="text-gradient">Transforming Businesses with Intelligent AI Solutions</h1>
+        <p>We build cutting-edge AI agents, robust cloud architectures, and scalable web platforms for the modern enterprise.</p>
+        <div class="hero-btns">
+            <button class="btn btn-primary" onclick="navigate('services')">Explore Services</button>
+            <button class="btn btn-secondary" onclick="navigate('contact')">Talk to an Expert</button>
+        </div>
+    </section>
+
+    <section class="stats-bar">
+        <div class="container grid-4">
+            <div class="stat-item">
+                <div class="stat-num">200+</div>
+                <div class="stat-label">Projects Delivered</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">50+</div>
+                <div class="stat-label">Enterprise Clients</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">99.9%</div>
+                <div class="stat-label">System Uptime</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">15+</div>
+                <div class="stat-label">Countries Served</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding container">
+        <div class="badge">Our Expertise</div>
+        <h2 class="section-title">Core Services</h2>
+        <p class="section-subtitle">Comprehensive IT solutions tailored for digital transformation.</p>
+        
+        <div class="grid-3">
+            <div class="glass-card">
+                <div class="service-icon">🧠</div>
+                <h3 class="card-title">AI & ML</h3>
+                <p class="card-text">Custom machine learning models, computer vision, and predictive analytics to unlock your data's potential.</p>
+            </div>
+            <div class="glass-card">
+                <div class="service-icon">☁️</div>
+                <h3 class="card-title">Cloud Architecture</h3>
+                <p class="card-text">Scalable, secure, and cost-effective cloud infrastructures on AWS, Azure, and GCP.</p>
+            </div>
+            <div class="glass-card">
+                <div class="service-icon">💻</div>
+                <h3 class="card-title">Web Development</h3>
+                <p class="card-text">High-performance enterprise web applications built with React, Next.js, and Node.</p>
+            </div>
+            <div class="glass-card">
+                <div class="service-icon">🛡️</div>
+                <h3 class="card-title">Cybersecurity</h3>
+                <p class="card-text">Zero-trust architecture, penetration testing, and robust security audits for your systems.</p>
+            </div>
+            <div class="glass-card">
+                <div class="service-icon">📊</div>
+                <h3 class="card-title">Data Analytics</h3>
+                <p class="card-text">Real-time data pipelines and interactive dashboards for data-driven decision making.</p>
+            </div>
+            <div class="glass-card">
+                <div class="service-icon">🤖</div>
+                <h3 class="card-title">AI Agents</h3>
+                <p class="card-text">Autonomous LLM-powered agents to automate workflows and enhance customer support.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding container">
+        <div class="badge">Workflow</div>
+        <h2 class="section-title">How We Work</h2>
+        <p class="section-subtitle">A proven 5-step process from concept to scalable deployment.</p>
+        
+        <div class="process-steps">
+            <div class="glass-card step-card">
+                <div class="step-num">01</div>
+                <div>
+                    <h3 class="card-title">Discovery & Strategy</h3>
+                    <p class="card-text">We dive deep into your business requirements, analyze data, and create a comprehensive roadmap tailored to your specific goals.</p>
+                </div>
+            </div>
+            <div class="glass-card step-card">
+                <div class="step-num">02</div>
+                <div>
+                    <h3 class="card-title">Architecture Design</h3>
+                    <p class="card-text">Designing scalable system architectures, selecting the right tech stack, and mapping out the data flow and UI/UX.</p>
+                </div>
+            </div>
+            <div class="glass-card step-card">
+                <div class="step-num">03</div>
+                <div>
+                    <h3 class="card-title">Development</h3>
+                    <p class="card-text">Agile development sprints with continuous integration, building robust backend APIs, AI models, and frontend interfaces.</p>
+                </div>
+            </div>
+            <div class="glass-card step-card">
+                <div class="step-num">04</div>
+                <div>
+                    <h3 class="card-title">Testing & QA</h3>
+                    <p class="card-text">Rigorous automated and manual testing, security vulnerability assessments, and performance optimization.</p>
+                </div>
+            </div>
+            <div class="glass-card step-card">
+                <div class="step-num">05</div>
+                <div>
+                    <h3 class="card-title">Launch & Support</h3>
+                    <p class="card-text">Seamless deployment to production followed by 24/7 monitoring, maintenance, and continuous feature updates.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding container">
+        <div class="badge">Reviews</div>
+        <h2 class="section-title">Client Testimonials</h2>
+        <p class="section-subtitle">What our global enterprise partners say about us.</p>
+        
+        <div class="grid-3">
+            <div class="glass-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-quote">"Tilotam's team implemented an AI agent system that reduced our customer support response time by 80%. Exceptional quality and highly professional."</p>
+                <div class="testimonial-author">
+                    <div class="author-info">
+                        <h4>Rajiv Menon</h4>
+                        <p>CTO, FinServe Global</p>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-quote">"Their cloud architecture overhaul saved us over 40% on AWS costs while simultaneously improving our platform's speed and reliability."</p>
+                <div class="testimonial-author">
+                    <div class="author-info">
+                        <h4>Sarah Jenkins</h4>
+                        <p>VP Engineering, DataCorp</p>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-quote">"The predictive ML models they built for our supply chain have been a game-changer. We've optimized inventory like never before."</p>
+                <div class="testimonial-author">
+                    <div class="author-info">
+                        <h4>Amit Patil</h4>
+                        <p>Operations Director, LogisticsHub</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding container" style="text-align: center;">
+        <div class="badge">Technologies</div>
+        <h2 class="section-title">Our Tech Stack</h2>
+        <p class="section-subtitle">We use the latest and most robust technologies.</p>
+        
+        <div class="tech-pills">
+            <div class="tech-pill">Python</div>
+            <div class="tech-pill">TensorFlow</div>
+            <div class="tech-pill">PyTorch</div>
+            <div class="tech-pill">OpenAI / Claude APIs</div>
+            <div class="tech-pill">React & Next.js</div>
+            <div class="tech-pill">Node.js</div>
+            <div class="tech-pill">TypeScript</div>
+            <div class="tech-pill">AWS</div>
+            <div class="tech-pill">Azure</div>
+            <div class="tech-pill">Docker</div>
+            <div class="tech-pill">Kubernetes</div>
+            <div class="tech-pill">PostgreSQL</div>
+            <div class="tech-pill">MongoDB</div>
+            <div class="tech-pill">GraphQL</div>
+            <div class="tech-pill">Redis</div>
+            <div class="tech-pill">Snowflake</div>
+            <div class="tech-pill">Kafka</div>
+            <div class="tech-pill">Terraform</div>
+            <div class="tech-pill">LangChain</div>
+            <div class="tech-pill">Figma</div>
+        </div>
+    </section>
+</main>
+
+<!-- SERVICES PAGE -->
+<main id="services" class="page">
+    <section class="hero container" style="padding-bottom: 4rem;">
+        <div class="badge">Solutions</div>
+        <h1 class="text-gradient">Comprehensive IT Services</h1>
+        <p>End-to-end technological solutions to drive your business forward.</p>
+    </section>
+
+    <section class="section-padding container" style="padding-top: 0;">
+        <div class="grid-4">
+            <div class="glass-card">
+                <div class="service-icon">🧠</div>
+                <h3 class="card-title">AI & ML</h3>
+                <p class="card-text">Custom models, predictive analytics, and deep learning solutions.</p>
+            </div>
+            <div class="glass-card">
+                <div class="service-icon">🤖</div>
+                <h3 class="card-title">AI Agents & Chatbots</h3>
+                <p class="card-text">Intelligent autonomous agents powered by state-of-the-art LLMs.</p>
+            </div>
+            <div class="glass-card">
+                <div class="service-icon">☁️</div>
+                <h3 class="card-title">Cloud Architecture</h3>
+                <p class="card-text">Migration, scaling, and management on AWS, GCP, and Azure.</p>
+            </div>
+            <div class="glass-card">
+                <div class="service-icon">💻</div>
+                <h3 class="card-title">Web Development</h3>
+                <p class="card-text">Modern, responsive, and highly interactive web applications.</p>
+            </div>
+            
+            <div class="glass-card">
+                <div class="service-icon">📱</div>
+                <h3 class="card-title">Mobile Apps</h3>
+                <p class="card-text">Native and cross-platform mobile solutions for iOS and Android.</p>
+            </div>
+            <div class="glass-card">
+                <div class="service-icon">🗄️</div>
+                <h3 class="card-title">Data Engineering</h3>
+                <p class="card-text">Robust ETL pipelines, data lakes, and warehousing architectures.</p>
+            </div>
+            <div class="glass-card">
+                <div class="service-icon">🛡️</div>
+                <h3 class="card-title">Cybersecurity</h3>
+                <p class="card-text">Threat detection, vulnerability assessments, and secure architectures.</p>
+            </div>
+            <div class="glass-card">
+                <div class="service-icon">⚙️</div>
+                <h3 class="card-title">DevOps & SRE</h3>
+                <p class="card-text">CI/CD automation, infrastructure as code, and 24/7 monitoring.</p>
+            </div>
+            
+            <div class="glass-card">
+                <div class="service-icon">🔗</div>
+                <h3 class="card-title">System Integration</h3>
+                <p class="card-text">Seamlessly connecting APIs, legacy systems, and third-party tools.</p>
+            </div>
+            <div class="glass-card">
+                <div class="service-icon">🛒</div>
+                <h3 class="card-title">E-Commerce</h3>
+                <p class="card-text">Scalable digital storefronts with AI-powered recommendations.</p>
+            </div>
+            <div class="glass-card">
+                <div class="service-icon">⚕️</div>
+                <h3 class="card-title">Healthcare IT</h3>
+                <p class="card-text">HIPAA-compliant platforms, telemedicine apps, and health analytics.</p>
+            </div>
+            <div class="glass-card">
+                <div class="service-icon">🎓</div>
+                <h3 class="card-title">EdTech Platforms</h3>
+                <p class="card-text">Interactive learning management systems with AI tutoring.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ABOUT PAGE -->
+<main id="about" class="page">
+    <section class="hero container" style="padding-bottom: 4rem;">
+        <div class="badge">Who We Are</div>
+        <h1 class="text-gradient">Pioneering the AI Frontier</h1>
+        <p>Based in Pune, India, we are a global IT partner for forward-thinking enterprises.</p>
+    </section>
+
+    <section class="container section-padding" style="padding-top: 0;">
+        <div class="grid-2">
+            <div>
+                <h2 class="section-title" style="text-align: left;">Our Story</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 1.1rem;">
+                    Founded in 2021 in the IT hub of Pimpri-Chinchwad, Pune, Tilotam's AI Solution started with a singular vision: to democratize advanced artificial intelligence for businesses of all sizes. 
+                </p>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 1.1rem;">
+                    What began as a small team of passionate data scientists has rapidly grown into a powerhouse of 60+ engineers, designers, and AI specialists. We have successfully delivered over 200 projects spanning 15+ countries, consistently pushing the boundaries of what's possible with technology.
+                </p>
+                <div class="grid-2" style="margin-top: 3rem;">
+                    <div class="glass-card" style="padding: 1.5rem; text-align: center;">
+                        <div class="text-gradient" style="font-size: 2rem; font-weight: 800;">2021</div>
+                        <div style="color: var(--text-muted); font-size: 0.9rem;">Year Founded</div>
+                    </div>
+                    <div class="glass-card" style="padding: 1.5rem; text-align: center;">
+                        <div class="text-gradient" style="font-size: 2rem; font-weight: 800;">60+</div>
+                        <div style="color: var(--text-muted); font-size: 0.9rem;">Team Members</div>
+                    </div>
+                    <div class="glass-card" style="padding: 1.5rem; text-align: center;">
+                        <div class="text-gradient" style="font-size: 2rem; font-weight: 800;">200+</div>
+                        <div style="color: var(--text-muted); font-size: 0.9rem;">Projects Delivered</div>
+                    </div>
+                    <div class="glass-card" style="padding: 1.5rem; text-align: center;">
+                        <div class="text-gradient" style="font-size: 2rem; font-weight: 800;">15+</div>
+                        <div style="color: var(--text-muted); font-size: 0.9rem;">Countries Reached</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div class="glass-card">
+                    <h3 class="card-title" style="color: var(--accent);">Our Mission</h3>
+                    <p class="card-text">To empower organizations globally by integrating intelligent, scalable, and secure AI-driven technological solutions into their core operations.</p>
+                </div>
+                <div class="glass-card">
+                    <h3 class="card-title" style="color: var(--accent);">Our Vision</h3>
+                    <p class="card-text">To be the world's most trusted AI engineering partner, leading the transition towards an automated, optimized, and data-driven global economy.</p>
+                </div>
+                <div class="glass-card">
+                    <h3 class="card-title" style="color: var(--accent);">Core Values</h3>
+                    <ul class="card-text" style="padding-left: 1.2rem;">
+                        <li style="margin-bottom: 0.5rem;"><strong>Innovation:</strong> Constantly exploring the edge of tech.</li>
+                        <li style="margin-bottom: 0.5rem;"><strong>Integrity:</strong> Transparent, ethical AI development.</li>
+                        <li style="margin-bottom: 0.5rem;"><strong>Excellence:</strong> Delivering flawless code and architecture.</li>
+                        <li><strong>Collaboration:</strong> True partnership with our clients.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- TEAM PAGE -->
+<main id="team" class="page">
+    <section class="hero container" style="padding-bottom: 4rem;">
+        <div class="badge">Leadership</div>
+        <h1 class="text-gradient">Meet The Experts</h1>
+        <p>The brilliant minds driving innovation at Tilotam's AI Solution.</p>
+    </section>
+
+    <section class="section-padding container" style="padding-top: 0;">
+        <div class="grid-4">
+            <div class="glass-card team-card">
+                <div class="team-avatar">T</div>
+                <h3 class="card-title" style="margin-bottom: 0.2rem;">Tilotam</h3>
+                <div class="team-role">Founder / CEO</div>
+                <p class="card-text">Visionary leader with 10+ years in AI strategy and enterprise digital transformation.</p>
+            </div>
+            <div class="glass-card team-card">
+                <div class="team-avatar">PS</div>
+                <h3 class="card-title" style="margin-bottom: 0.2rem;">Priya Sharma</h3>
+                <div class="team-role">CTO</div>
+                <p class="card-text">Ex-FAANG architect specializing in highly scalable distributed systems and cloud infra.</p>
+            </div>
+            <div class="glass-card team-card">
+                <div class="team-avatar">AK</div>
+                <h3 class="card-title" style="margin-bottom: 0.2rem;">Arjun Kulkarni</h3>
+                <div class="team-role">Head of AI</div>
+                <p class="card-text">Ph.D. in Machine Learning. Leads our core algorithm research and LLM fine-tuning team.</p>
+            </div>
+            <div class="glass-card team-card">
+                <div class="team-avatar">NP</div>
+                <h3 class="card-title" style="margin-bottom: 0.2rem;">Neha Patil</h3>
+                <div class="team-role">VP Engineering</div>
+                <p class="card-text">Agile champion ensuring flawless execution and delivery of complex web platforms.</p>
+            </div>
+            <div class="glass-card team-card">
+                <div class="team-avatar">RV</div>
+                <h3 class="card-title" style="margin-bottom: 0.2rem;">Rahul Verma</h3>
+                <div class="team-role">Head of Cloud</div>
+                <p class="card-text">AWS/Azure certified expert managing multi-cloud architectures and migrations.</p>
+            </div>
+            <div class="glass-card team-card">
+                <div class="team-avatar">SM</div>
+                <h3 class="card-title" style="margin-bottom: 0.2rem;">Sneha More</h3>
+                <div class="team-role">Head of Design</div>
+                <p class="card-text">Award-winning UX/UI designer crafting intuitive and visually stunning user experiences.</p>
+            </div>
+            <div class="glass-card team-card">
+                <div class="team-avatar">VJ</div>
+                <h3 class="card-title" style="margin-bottom: 0.2rem;">Vivek Joshi</h3>
+                <div class="team-role">Security Lead</div>
+                <p class="card-text">Cybersecurity veteran ensuring our clients' data is protected by zero-trust architectures.</p>
+            </div>
+            <div class="glass-card team-card">
+                <div class="team-avatar">KD</div>
+                <h3 class="card-title" style="margin-bottom: 0.2rem;">Kavita Deshpande</h3>
+                <div class="team-role">Head of Sales</div>
+                <p class="card-text">Driving global enterprise partnerships and maintaining strong client relationships.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- PRICING PAGE -->
+<main id="pricing" class="page">
+    <section class="hero container" style="padding-bottom: 4rem;">
+        <div class="badge">Plans</div>
+        <h1 class="text-gradient">Transparent Pricing</h1>
+        <p>Flexible engagement models designed for startups to large enterprises.</p>
+    </section>
+
+    <section class="section-padding container" style="padding-top: 0;">
+        <div class="grid-3" style="align-items: center;">
+            <div class="glass-card pricing-card">
+                <h3 class="card-title">Starter</h3>
+                <p class="card-text">Perfect for startups and MVPs.</p>
+                <div class="price">₹49,000<span>/mo</span></div>
+                <ul class="pricing-features">
+                    <li>1 Active Project</li>
+                    <li>3 Dedicated Developers</li>
+                    <li>Basic Cloud Infrastructure</li>
+                    <li>Standard UI/UX Design</li>
+                    <li>Weekly Progress Meetings</li>
+                    <li>Email Support</li>
+                </ul>
+                <button class="btn btn-secondary" onclick="navigate('contact')">Get Started</button>
+            </div>
+            
+            <div class="glass-card pricing-card featured">
+                <div class="popular-badge">Most Popular</div>
+                <h3 class="card-title">Growth</h3>
+                <p class="card-text">For scaling businesses needing AI capabilities.</p>
+                <div class="price">₹1,20,000<span>/mo</span></div>
+                <ul class="pricing-features">
+                    <li>Up to 3 Active Projects</li>
+                    <li>10 Dedicated Developers</li>
+                    <li>Custom AI/ML Deployment</li>
+                    <li>Advanced Cloud Architecture</li>
+                    <li>CI/CD Setup & DevOps</li>
+                    <li>24/7 Priority Support</li>
+                </ul>
+                <button class="btn btn-primary" onclick="navigate('contact')">Choose Growth</button>
+            </div>
+            
+            <div class="glass-card pricing-card">
+                <h3 class="card-title">Enterprise</h3>
+                <p class="card-text">Comprehensive white-glove solutions.</p>
+                <div class="price">Custom</div>
+                <ul class="pricing-features">
+                    <li>Unlimited Projects</li>
+                    <li>Dedicated Engineering Team</li>
+                    <li>On-site Consultation Available</li>
+                    <li>Custom Security Audits</li>
+                    <li>Legacy System Integration</li>
+                    <li>Dedicated Account Manager</li>
+                </ul>
+                <button class="btn btn-secondary" onclick="navigate('contact')">Contact Sales</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- CONTACT PAGE -->
+<main id="contact" class="page">
+    <section class="hero container" style="padding-bottom: 4rem;">
+        <div class="badge">Get in Touch</div>
+        <h1 class="text-gradient">Let's Build Together</h1>
+        <p>Ready to transform your business? Drop us a line and our experts will get back to you.</p>
+    </section>
+
+    <section class="section-padding container" style="padding-top: 0;">
+        <div class="grid-2">
+            <div>
+                <h2 class="section-title" style="text-align: left; margin-bottom: 2rem;">Contact Information</h2>
+                
+                <div class="glass-card" style="margin-bottom: 2rem;">
+                    <div class="contact-info-card">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">Our Headquarters</h4>
+                            <p style="color: var(--text-muted);">IT Park, Hinjewadi Phase 1<br>Pimpri-Chinchwad, Pune<br>Maharashtra, India - 411057</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-card">
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">Email Us</h4>
+                            <p style="color: var(--text-muted);">hello@tilomaai.in<br>support@tilomaai.in</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-card">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">Call Us</h4>
+                            <p style="color: var(--text-muted);">+91 98765 43210<br>Mon-Fri, 9:00 AM - 6:00 PM IST</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass-card">
+                <h3 class="card-title" style="margin-bottom: 1.5rem;">Send us a message</h3>
+                <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you for reaching out! We will contact you soon.');">
+                    <div class="grid-2" style="gap: 1.5rem;">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Work Email</label>
+                            <input type="email" id="email" class="form-control" required placeholder="john@company.com">
+                        </div>
+                    </div>
+                    <div class="grid-2" style="gap: 1.5rem;">
+                        <div class="form-group">
+                            <label for="company">Company Name</label>
+                            <input type="text" id="company" class="form-control" placeholder="Acme Corp">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Interested Service</label>
+                            <select id="service" class="form-control">
+                                <option>AI & Machine Learning</option>
+                                <option>Web Development</option>
+                                <option>Cloud Architecture</option>
+                                <option>Cybersecurity</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Project Details</label>
+                        <textarea id="message" class="form-control" required placeholder="Tell us about your project requirements..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="grid-4">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 1rem; font-size: 1.2rem;">Tilotam's <span>[AI]</span></div>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                    Transforming businesses globally with cutting-edge artificial intelligence and software engineering.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <div class="footer-links">
+                    <a href="#" onclick="navigate('services')">AI & ML Solutions</a>
+                    <a href="#" onclick="navigate('services')">Web Development</a>
+                    <a href="#" onclick="navigate('services')">Cloud Architecture</a>
+                    <a href="#" onclick="navigate('services')">Cybersecurity</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <div class="footer-links">
+                    <a href="#" onclick="navigate('about')">About Us</a>
+                    <a href="#" onclick="navigate('team')">Our Team</a>
+                    <a href="#" onclick="navigate('pricing')">Pricing Plans</a>
+                    <a href="#" onclick="navigate('contact')">Contact</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Technologies</h4>
+                <div class="footer-links">
+                    <a href="#">Python / TensorFlow</a>
+                    <a href="#">React / Next.js</a>
+                    <a href="#">AWS / Azure</a>
+                    <a href="#">OpenAI / Claude APIs</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Tilotam's AI Solution. Proudly made in Pune, India 🇮🇳
+        </div>
+    </div>
+</footer>
+
+<!-- Chat Widget -->
+<div class="chat-widget">
+    <button class="chat-btn" onclick="toggleChat()">🤖</button>
+    <div class="chat-panel" id="chatPanel">
+        <div class="chat-header">
+            <h3>🤖 Tilotam AI Assistant</h3>
+            <button class="close-chat" onclick="toggleChat()">&times;</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message msg-ai">
+                Hi! I'm the AI assistant for Tilotam's AI Solution. How can I help you today with our services or pricing?
+            </div>
+            <div class="typing-indicator" id="typingIndicator">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <button class="chat-voice-btn" id="voiceBtn" onclick="toggleVoiceRecognition()" title="Voice Input">🎤</button>
+            <input type="text" class="chat-input" id="chatInput" placeholder="Type or speak..." onkeypress="handleChatKeyPress(event)">
+            <button class="chat-submit" onclick="sendChatMessage()">➤</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Navigation Logic
+    function navigate(pageId) {
+        // Hide all pages
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+        });
+        
+        // Show target page
+        document.getElementById(pageId).classList.add('active');
+        
+        // Update nav active state
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.remove('active');
+        });
+        
+        // Find the matching link and make it active
+        const links = document.querySelectorAll('.nav-link');
+        for (let link of links) {
+            if (link.getAttribute('onclick') && link.getAttribute('onclick').includes(pageId)) {
+                link.classList.add('active');
+            }
+        }
+        
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        
+        // Close mobile menu if open
+        const navLinks = document.getElementById('navLinks');
+        if (navLinks) {
+            navLinks.classList.remove('show');
+        }
+    }
+
+    // Mobile Menu Toggle
+    function toggleMenu() {
+        document.getElementById('navLinks').classList.toggle('show');
+    }
+
+    // Chat Widget Logic
+    function toggleChat() {
+        const panel = document.getElementById('chatPanel');
+        panel.classList.toggle('open');
+        if (panel.classList.contains('open')) {
+            document.getElementById('chatInput').focus();
+        }
+    }
+
+    function handleChatKeyPress(event) {
+        if (event.key === 'Enter') {
+            sendChatMessage();
+        }
+    }
+
+    // Claude API Integration
+    const messagesHistory = [];
+    const SYSTEM_PROMPT = `You are the AI assistant for Tilotam's AI Solution, a premium IT company in Pune, India.
+Your goal is to help visitors by answering questions based ONLY on the following company information. Be concise, professional, and helpful.
+
+**Company Overview:**
+- Name: Tilotam's AI Solution
+- Location: IT Park, Hinjewadi Phase 1, Pimpri-Chinchwad, Pune, Maharashtra, India - 411057
+- Founded: 2021
+- Stats: 60+ Team Members, 200+ Projects Delivered, 15+ Countries Reached, 99.9% System Uptime
+- Email: hello@tilomaai.in, support@tilomaai.in
+- Phone: +91 98765 43210
+
+**Core Services & Solutions:**
+1. AI & ML: Custom models, predictive analytics, deep learning, computer vision.
+2. AI Agents & Chatbots: Intelligent autonomous agents powered by state-of-the-art LLMs to automate workflows.
+3. Cloud Architecture: Scalable, secure migration and management on AWS, GCP, and Azure.
+4. Web Development: Modern, responsive enterprise web applications using React, Next.js, and Node.js.
+5. Mobile Apps: Native and cross-platform solutions for iOS and Android.
+6. Data Engineering: Robust ETL pipelines, data lakes, and warehousing architectures.
+7. Cybersecurity: Zero-trust architecture, threat detection, penetration testing.
+8. DevOps & SRE: CI/CD automation, infrastructure as code, 24/7 monitoring.
+9. System Integration: Connecting APIs, legacy systems, and third-party tools.
+10. E-Commerce: Scalable digital storefronts with AI recommendations.
+11. Healthcare IT: HIPAA-compliant platforms, telemedicine, health analytics.
+12. EdTech Platforms: Interactive learning management systems with AI tutoring.
+
+**Workflow (How We Work):**
+1. Discovery & Strategy
+2. Architecture Design
+3. Development
+4. Testing & QA
+5. Launch & Support
+
+**Pricing Plans:**
+- Starter Plan: ₹49,000/month. 1 project, 3 devs, basic cloud, standard UI/UX, email support. Perfect for startups.
+- Growth Plan (Most Popular): ₹1,20,000/month. 3 projects, 10 devs, AI deployment, advanced cloud, CI/CD, 24/7 support.
+- Enterprise Plan: Custom pricing. Unlimited projects, dedicated team, on-site consultation, custom security.
+
+**Leadership Team:**
+- Tilotam (Founder/CEO)
+- Priya Sharma (CTO)
+- Arjun Kulkarni (Head of AI)
+- Neha Patil (VP Engineering)
+- Rahul Verma (Head of Cloud)
+- Sneha More (Head of Design)
+- Vivek Joshi (Security Lead)
+- Kavita Deshpande (Head of Sales)
+
+When a user asks about services, provide relevant details from the list above. If they ask to build something, suggest the appropriate service and direct them to contact us or check our pricing. Keep your tone enthusiastic and tech-savvy.`;
+    let API_KEY = "PROXY_HANDLED"; // Placeholder handled by proxy as requested
+    const API_URL = "https://api.anthropic.com/v1/messages";
+
+    // Simple Mock AI Function for Local Testing
+    function getMockResponse(userText) {
+        const text = userText.toLowerCase();
+        if (text.includes("pricing") || text.includes("cost") || text.includes("price")) {
+            return "We have three pricing tiers: Starter (₹49,000/mo), Growth (₹1,20,000/mo), and Enterprise (Custom pricing). The Growth plan is our most popular! Would you like details on what's included?";
+        } else if (text.includes("service") || text.includes("what do you do") || text.includes("build")) {
+            return "We offer comprehensive IT services including AI & ML, Web Development, Cloud Architecture, Mobile Apps, Cybersecurity, and more. What specific area are you looking to explore?";
+        } else if (text.includes("hello") || text.includes("hi")) {
+            return "Hello! I'm the Tilotam AI Assistant. How can I help you today with our services or pricing?";
+        } else if (text.includes("team") || text.includes("who")) {
+            return "Our team is led by our CEO Tilotam, CTO Priya Sharma, and an expert group of 60+ engineers and designers. We've delivered over 200 projects globally!";
+        } else if (text.includes("contact") || text.includes("reach") || text.includes("email") || text.includes("phone")) {
+            return "You can reach us at hello@tilomaai.in or call +91 98765 43210. Our headquarters is located in Hinjewadi Phase 1, Pune.";
+        }
+        return "That's an interesting question! Since I'm currently running in 'local simulation mode' (without an API key), I can't give a fully dynamic answer. But I can tell you about our services, pricing, team, and contact info!";
+    }
+
+    async function sendChatMessage() {
+        const input = document.getElementById('chatInput');
+        const text = input.value.trim();
+        if (!text) return;
+
+        // Add user message to UI
+        addMessageToUI(text, 'user');
+        input.value = '';
+        
+        // Add to history
+        messagesHistory.push({ role: "user", content: text });
+
+        // Show typing indicator
+        const typingIndicator = document.getElementById('typingIndicator');
+        const chatMessages = document.getElementById('chatMessages');
+        chatMessages.appendChild(typingIndicator); // Move to bottom
+        typingIndicator.style.display = 'block';
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        // Ask for API key if missing (only once)
+        if (API_KEY === "PROXY_HANDLED") {
+            const userKey = prompt("You are testing locally.\n\nTo use the real Claude AI, please enter your Anthropic API Key (it will not be saved).\n\nOr click 'Cancel' to just use the Local Simulation Mode.");
+            if (userKey && userKey.trim() !== "") {
+                API_KEY = userKey.trim();
+            } else {
+                API_KEY = "SIMULATION";
+            }
+        }
+
+        // Run Simulation Mode
+        if (API_KEY === "SIMULATION") {
+            setTimeout(() => {
+                typingIndicator.style.display = 'none';
+                const mockText = getMockResponse(text);
+                addMessageToUI(mockText, 'ai');
+                messagesHistory.push({ role: "assistant", content: mockText });
+            }, 1000);
+            return;
+        }
+
+        try {
+            // Real API Call
+            const response = await fetch(API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-api-key': API_KEY,
+                    'anthropic-version': '2023-06-01',
+                    'anthropic-dangerously-allow-browser': 'true' // Required for browser testing
+                },
+                body: JSON.stringify({
+                    model: "claude-3-5-sonnet-20240620",
+                    max_tokens: 1000,
+                    system: SYSTEM_PROMPT,
+                    messages: messagesHistory
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error(`API Error: ${response.status}`);
+            }
+
+            const data = await response.json();
+            const aiText = data.content[0].text;
+            
+            // Hide typing indicator
+            typingIndicator.style.display = 'none';
+            
+            // Add AI message to UI
+            addMessageToUI(aiText, 'ai');
+            
+            // Add to history
+            messagesHistory.push({ role: "assistant", content: aiText });
+            
+        } catch (error) {
+            console.error("Chat API Error:", error);
+            typingIndicator.style.display = 'none';
+            
+            // Fallback response if API fails (e.g. CORS or invalid key)
+            setTimeout(() => {
+                const fallbackMsg = "Connection failed (check API key). Falling back to Simulation Mode:\n\n" + getMockResponse(text);
+                addMessageToUI(fallbackMsg, 'ai');
+                messagesHistory.push({ role: "assistant", content: fallbackMsg });
+                API_KEY = "SIMULATION"; // Switch to simulation mode for future messages
+            }, 500);
+        }
+    }
+
+    function addMessageToUI(text, sender) {
+        const chatMessages = document.getElementById('chatMessages');
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `message msg-${sender}`;
+        msgDiv.textContent = text;
+        
+        // Insert before typing indicator
+        const typingIndicator = document.getElementById('typingIndicator');
+        chatMessages.insertBefore(msgDiv, typingIndicator);
+        
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        // Voice output for AI
+        if (sender === 'ai' && window.speechSynthesis) {
+            window.speechSynthesis.cancel(); // Stop current speech
+            const utterance = new SpeechSynthesisUtterance(text);
+            window.speechSynthesis.speak(utterance);
+        }
+    }
+
+    // Voice Recognition Logic
+    let recognition;
+    let isRecording = false;
+    
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        recognition = new SpeechRecognition();
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = 'en-IN'; // Indian English to match context
+
+        recognition.onstart = function() {
+            isRecording = true;
+            document.getElementById('voiceBtn').classList.add('recording');
+            document.getElementById('chatInput').placeholder = "Listening...";
+        };
+
+        recognition.onresult = function(event) {
+            const transcript = event.results[0][0].transcript;
+            document.getElementById('chatInput').value = transcript;
+            sendChatMessage();
+        };
+
+        recognition.onerror = function(event) {
+            console.error("Speech recognition error", event.error);
+            stopVoiceRecognition();
+        };
+
+        recognition.onend = function() {
+            stopVoiceRecognition();
+        };
+    } else {
+        console.warn("Speech recognition not supported in this browser.");
+    }
+
+    function toggleVoiceRecognition() {
+        if (!recognition) {
+            alert("Sorry, your browser doesn't support speech recognition.");
+            return;
+        }
+        if (isRecording) {
+            recognition.stop();
+        } else {
+            if (window.speechSynthesis) window.speechSynthesis.cancel();
+            recognition.start();
+        }
+    }
+
+    function stopVoiceRecognition() {
+        isRecording = false;
+        const btn = document.getElementById('voiceBtn');
+        if (btn) btn.classList.remove('recording');
+        const input = document.getElementById('chatInput');
+        if (input) input.placeholder = "Type or speak...";
+    }
+</script>
+
+<!-- Confetti Library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+    // Welcome Confetti and Toast Logic
+    window.addEventListener('load', () => {
+        // Trigger Confetti
+        var duration = 3 * 1000;
+        var animationEnd = Date.now() + duration;
+        var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 3000 };
+
+        function randomInRange(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+
+        var interval = setInterval(function() {
+            var timeLeft = animationEnd - Date.now();
+
+            if (timeLeft <= 0) {
+                return clearInterval(interval);
+            }
+
+            var particleCount = 50 * (timeLeft / duration);
+            confetti({
+                ...defaults, particleCount,
+                origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 }
+            });
+            confetti({
+                ...defaults, particleCount,
+                origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 }
+            });
+        }, 250);
+
+        // Show Welcome Toast
+        const toast = document.getElementById('welcomeToast');
+        setTimeout(() => {
+            toast.classList.add('show');
+        }, 500);
+
+        // Hide Welcome Toast after 5 seconds
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 5500);
+    });
+</script>
+
+</body>
+</html>
